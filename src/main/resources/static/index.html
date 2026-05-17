@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Booking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top animate-fade-up">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fa-solid fa-heart-pulse text-primary"></i> MediCare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="book-appointment.html">Book</a></li>
+                </ul>
+                <ul id="auth-links" class="navbar-nav align-items-center ms-lg-3 border-start ps-lg-3"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 text-center text-lg-start animate-fade-up delay-1">
+                    <span class="badge bg-primary mb-3"><i class="fa-solid fa-star me-1"></i> Premium Healthcare</span>
+                    <h1 class="hero-title fw-bold">Modernizing your healthcare experience</h1>
+                    <p class="hero-subtitle mb-4">Book appointments with top specialists seamlessly. Your health is our top priority, managed through a state-of-the-art digital experience.</p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                        <a href="book-appointment.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-calendar-check me-2"></i>Book Appointment</a>
+                        <a href="doctors.html" class="btn btn-outline-primary btn-lg"><i class="fa-solid fa-user-doctor me-2"></i>Find Doctors</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate-fade-up delay-2">
+                    <div class="position-relative">
+                        <img src="hero_image.png" alt="Healthcare Illustration" class="img-fluid rounded-4 shadow-lg" style="border: 2px solid rgba(255,255,255,0.1);">
+                        <div class="position-absolute glass-card p-3" style="bottom: -20px; left: -20px;">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-circle mb-0" style="width: 40px; height: 40px; font-size: 1rem;"><i class="fa-solid fa-check"></i></div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Verified Doctors</h6>
+                                    <small class="text-muted">100+ Specialists</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5 mt-5">
+        <div class="text-center mb-5 animate-fade-up delay-1">
+            <h2 class="fw-bold" style="color: var(--secondary-color);">Why Choose MediCare?</h2>
+            <p class="text-muted">Experience healthcare like never before with our premium services.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 animate-fade-up delay-1">
+                <div class="card glass-card h-100 p-4 border-0">
+                    <div class="card-body text-center">
+                        <div class="icon-circle"><i class="fa-solid fa-user-doctor"></i></div>
+                        <h5 class="card-title fw-bold mb-3" style="color: var(--secondary-color);">Top Specialists</h5>
+                        <p class="card-text text-muted">Access to highly qualified and experienced doctors across all major medical fields.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 animate-fade-up delay-2">
+                <div class="card glass-card h-100 p-4 border-0">
+                    <div class="card-body text-center">
+                        <div class="icon-circle"><i class="fa-solid fa-calendar-day"></i></div>
+                        <h5 class="card-title fw-bold mb-3" style="color: var(--secondary-color);">Instant Booking</h5>
+                        <p class="card-text text-muted">Select your preferred date and time slot seamlessly without any waiting or hassle.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 animate-fade-up delay-3">
+                <div class="card glass-card h-100 p-4 border-0">
+                    <div class="card-body text-center">
+                        <div class="icon-circle"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <h5 class="card-title fw-bold mb-3" style="color: var(--secondary-color);">Easy Management</h5>
+                        <p class="card-text text-muted">Track your history, view upcoming appointments, and manage cancellations in one place.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MediCare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fa-solid fa-heart-pulse text-primary"></i> MediCare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="book-appointment.html">Book</a></li>
+                </ul>
+                <ul id="auth-links" class="navbar-nav align-items-center ms-lg-3 border-start ps-lg-3"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5 animate-fade-up">
+        <div id="alert-container"></div>
+        <h2 class="fw-bold mb-4" style="color: var(--secondary-color);">Administrator Dashboard</h2>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card glass-card p-4 text-center border-0 h-100">
+                    <i class="fa-solid fa-users fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Manage Users</h5>
+                    <p class="text-muted small">Add doctors or nurses to the system.</p>
+                    <button class="btn btn-outline-primary btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#addStaffModal">Add Staff</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card p-4 text-center border-0 h-100">
+                    <i class="fa-solid fa-building fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Departments</h5>
+                    <p class="text-muted small">Manage hospital departments.</p>
+                    <button class="btn btn-outline-primary btn-sm mt-auto" onclick="loadDepartments()" data-bs-toggle="modal" data-bs-target="#departmentsModal">View Departments</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card glass-card p-4 text-center border-0 h-100">
+                    <i class="fa-solid fa-chart-line fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Reports</h5>
+                    <p class="text-muted small">View appointment statistics.</p>
+                    <button class="btn btn-outline-primary btn-sm mt-auto" onclick="loadReports()" data-bs-toggle="modal" data-bs-target="#reportsModal">Generate Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Staff Modal -->
+    <div class="modal fade" id="addStaffModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content glass-card border-0">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold text-secondary">Register New Staff</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="staff-form">
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select class="form-select" id="staff-role" required>
+                                <option value="ROLE_DOCTOR">Doctor</option>
+                                <option value="ROLE_NURSE">Nurse</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="staff-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="staff-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="staff-password" required minlength="6">
+                        </div>
+                        <div class="mb-3" id="specialization-group">
+                            <label class="form-label">Specialization</label>
+                            <input type="text" class="form-control" id="staff-spec">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" id="btn-add-staff">Register Staff</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Departments Modal -->
+    <div class="modal fade" id="departmentsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content glass-card border-0">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold text-secondary">Hospital Departments</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group mb-4" id="departments-list">
+                        <li class="list-group-item text-center"><i class="fa-solid fa-spinner fa-spin"></i></li>
+                    </ul>
+                    <hr>
+                    <h6 class="fw-bold">Add New Department</h6>
+                    <form id="dept-form" class="d-flex gap-2">
+                        <input type="text" id="dept-name" class="form-control" placeholder="Dept Name" required>
+                        <input type="text" id="dept-desc" class="form-control" placeholder="Description">
+                        <button type="submit" class="btn btn-primary" id="btn-add-dept"><i class="fa-solid fa-plus"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Modal -->
+    <div class="modal fade" id="reportsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content glass-card border-0">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold text-secondary">System Statistics</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-4" id="reports-body">
+                    <i class="fa-solid fa-spinner fa-spin fa-2x text-primary"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(!Auth.isAuthenticated() || Auth.getUser()?.role !== 'ROLE_ADMIN') {
+                alert("Unauthorized Access");
+                window.location.href = 'index.html';
+            }
+
+            document.getElementById('staff-role').addEventListener('change', (e) => {
+                document.getElementById('specialization-group').style.display = e.target.value === 'ROLE_DOCTOR' ? 'block' : 'none';
+            });
+
+            document.getElementById('staff-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('btn-add-staff');
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+                btn.disabled = true;
+
+                const data = {
+                    name: document.getElementById('staff-name').value,
+                    email: document.getElementById('staff-email').value,
+                    password: document.getElementById('staff-password').value,
+                    role: document.getElementById('staff-role').value,
+                    specialization: document.getElementById('staff-spec').value
+                };
+
+                const res = await apiFetch('/auth/register', 'POST', data);
+                if(res) {
+                    showAlert('Staff created successfully!', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('addStaffModal')).hide();
+                    e.target.reset();
+                }
+                btn.innerHTML = 'Register Staff';
+                btn.disabled = false;
+            });
+
+            document.getElementById('dept-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('btn-add-dept');
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+                btn.disabled = true;
+
+                const data = {
+                    name: document.getElementById('dept-name').value,
+                    description: document.getElementById('dept-desc').value
+                };
+
+                const res = await apiFetch('/departments', 'POST', data);
+                if(res) {
+                    e.target.reset();
+                    loadDepartments();
+                }
+                btn.innerHTML = '<i class="fa-solid fa-plus"></i>';
+                btn.disabled = false;
+            });
+        });
+
+        async function loadDepartments() {
+            const list = document.getElementById('departments-list');
+            list.innerHTML = '<li class="list-group-item text-center"><i class="fa-solid fa-spinner fa-spin"></i></li>';
+            const data = await apiFetch('/departments', 'GET');
+            
+            if(data) {
+                list.innerHTML = '';
+                if(data.length === 0) list.innerHTML = '<li class="list-group-item text-muted">No departments found.</li>';
+                data.forEach(d => {
+                    list.innerHTML += `<li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div><strong>${d.name}</strong><br><small class="text-muted">${d.description || ''}</small></div>
+                        <span class="badge bg-primary rounded-pill">#${d.id}</span>
+                    </li>`;
+                });
+            } else {
+                list.innerHTML = '<li class="list-group-item text-danger">Failed to load.</li>';
+            }
+        }
+
+        async function loadReports() {
+            const body = document.getElementById('reports-body');
+            body.innerHTML = '<i class="fa-solid fa-spinner fa-spin fa-2x text-primary"></i>';
+            const data = await apiFetch('/admin/reports', 'GET');
+            
+            if(data) {
+                body.innerHTML = `
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h3 class="text-primary fw-bold mb-0">${data.totalPatients}</h3>
+                                <small class="text-muted">Total Patients</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h3 class="text-primary fw-bold mb-0">${data.totalDoctors}</h3>
+                                <small class="text-muted">Total Doctors</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h3 class="text-primary fw-bold mb-0">${data.totalAppointments}</h3>
+                                <small class="text-muted">Total Appointments</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h3 class="text-success fw-bold mb-0">${data.completedAppointments}</h3>
+                                <small class="text-muted">Completed Appts</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = '<p class="text-danger">Failed to load reports.</p>';
+            }
+        }
+    </script>
+</body>
+</html>
